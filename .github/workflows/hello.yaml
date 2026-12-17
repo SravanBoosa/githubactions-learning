@@ -1,0 +1,11 @@
+name: hello-world
+on: push
+branch: main
+jobs:
+ first-job:
+  runs-on: ubuntu
+ steps:
+  - name: welcome message
+    run: echo "my first workflow"
+
+
