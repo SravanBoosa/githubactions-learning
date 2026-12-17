@@ -1,0 +1,20 @@
+name: Linux-health-check
+on: 
+  push:
+    branches:
+      - main
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: print welcome message
+        run: echo "Starting Linux Health Check"
+       
+      - name: Display current date
+        run: date
+
+      - name: Display hostname
+        run: hostname
+
+      - name: Display disk usage
+        run: df -h    
