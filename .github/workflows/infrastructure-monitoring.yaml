@@ -1,0 +1,24 @@
+name: Linux Infrastructure Monitoring
+on:
+   push:
+     branches:
+      - main
+jobs:
+  system-info:
+    runs-on: ubuntu-latest
+    steps:
+     - name: Display Hostname
+       run: hostname  
+     - name: Display Current date
+       run: date
+     - name: Display disk usage
+       run: df -h
+  memory-check:
+    runs-on : ubuntu-latest
+    steps:
+      - name: Display memory usage
+        run: free -h
+      - name: Display CPU information
+        run: lscpu
+
+
