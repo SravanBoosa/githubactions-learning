@@ -1,0 +1,34 @@
+#Your dependency requirements
+#- system-check should run first.
+#- application-check should run independently of system-check.
+#- final-report should run only after both previous jobs succeed.
+#
+
+name: infra-validation
+on:
+  push:
+    branches:
+     - main  
+jobs:
+ system-check:
+   runs-on: ubuntu-latest
+   steps:
+    - name: Display Hostname
+      run: hostname
+    - name: Free Memeory 
+      run: free -h
+ application-check:
+   runs-on: ubuntu-latest
+   steps:
+    - name: python version check
+      run: python3 --version
+    - name: Display date
+      run: date
+ final-report:
+  needs: [system-check, application-check]
+  runs-on: ubuntu-latest
+  steps:
+   - name: Validation information
+     run: echo "All validation jobs completed"   
+    
+   
