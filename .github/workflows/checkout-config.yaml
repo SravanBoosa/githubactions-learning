@@ -1,0 +1,20 @@
+name: Checkout Configuration Practice
+on:
+  push:
+    branches:
+     - main
+jobs:
+  checkout-config:
+    runs-on: ubuntu-latest
+
+    steps:
+     - name: Checkout Repository
+       uses: actions/checkout@v4
+       with:
+         fetch-depth: 1
+
+     - name: Display current directory
+       run: pwd
+
+     - name: Display Git Commit Information
+       run: git log -1 --oneline      
