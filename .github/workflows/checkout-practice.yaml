@@ -1,0 +1,27 @@
+name: Repository Checkout Practice
+on:
+  push:
+    branches:
+     - main
+jobs:
+  repository-check:
+    runs-on: ubuntu-latest
+    
+    steps:
+     - name: Checkout repository
+       uses: actions/checkout@v4 
+
+     - name: Display curent directory
+       run: pwd
+
+     - name: List all repository files
+       run: ls -la
+
+     - name: Display current user
+       run: whoami
+     
+     - name: Display Git version
+       run: git --version    
+
+           
+    
