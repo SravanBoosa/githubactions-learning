@@ -1,0 +1,24 @@
+name: Full Git History Practice
+on:
+  push:
+    branches:
+     - main
+jobs:
+  full-history-check:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Display current directory
+        run: pwd
+      - name: Display all available Git commits
+        run: git log --oneline
+      - name: Display latest commit
+        run: git log -1 --oneline
+      - name: Display total number of commits
+        run: git rev-list --count HEAD        
+
+
