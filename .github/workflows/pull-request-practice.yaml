@@ -1,6 +1,9 @@
 name: Pull Request Practice
 on: 
   pull_request:
+    types:
+      - opened
+      - synchronize  
     branches:
      - main
 jobs:
