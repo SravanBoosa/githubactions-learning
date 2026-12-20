@@ -1,0 +1,20 @@
+name: Push Trigger Practice
+on:
+  push:
+    branches:
+     - main
+     - develop
+jobs:
+ branch-validation:
+   runs-on: ubuntu-latest
+   steps:
+    - name: Checkout Repository  
+      uses: actions/checkout@v4
+    - name: Display Message
+      run: echo "Push event detected"
+    - name: Display the current branch information    
+      run: git branch --show-current
+    - name: Display the latest commit
+      run: git log -1 --oneline     
+
+     
