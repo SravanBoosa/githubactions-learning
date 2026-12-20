@@ -1,0 +1,14 @@
+name: Pull Request Practice
+on: 
+  pull_request:
+    branches:
+     - main
+jobs:
+ pr-validation:
+   runs-on: ubuntu-latest
+   steps:
+    - name: Checkout Repo
+      uses: actions/checkout@v4
+    - name: Display Message
+      run: echo "pull request detected successfully"
+
