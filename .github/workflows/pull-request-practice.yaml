@@ -10,5 +10,5 @@ jobs:
     - name: Checkout Repo
       uses: actions/checkout@v4
     - name: Display Message
-      run: echo "pull request detected successfully"
+      run: echo "Pull Request updated - synchronize event test"
 
