@@ -1,0 +1,16 @@
+name: Day 4 - Linux Server Health Check
+on:
+  workflow_dispatch:
+jobs:
+ server-health:
+  runs-on: ubuntu-latest
+  steps:
+   - name: Display Hostname
+     run: hostname  
+   - name: Disk usage
+     run: df -h
+   - name: Memory usage
+     run: free -h
+   - name: Display message
+     run: echo "Linux health check completed successfully"
+
