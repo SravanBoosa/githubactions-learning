@@ -1,0 +1,20 @@
+name: Infrastructure Validation
+on:
+  workflow_dispatch:
+jobs:    
+ linux-check:
+   runs-on: ubuntu-latest
+   steps:
+     - name: Display Linux Job Message
+       run: echo "Linux validation completed"
+ aws-check:
+   runs-on: ubuntu-latest
+   steps:
+     - name: Display AWS Job Message
+       run: echo "AWS validation completed"   
+ docker-check:
+   runs-on: ubuntu-latest
+   steps:
+     - name: Display Docker Job Message
+       run: echo "Docker validation completed"     
+
