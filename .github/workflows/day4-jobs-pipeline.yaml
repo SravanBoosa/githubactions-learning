@@ -1,0 +1,29 @@
+name: needs-deploy
+on: 
+  workflow_dispatch:
+jobs: 
+ build:
+  runs-on: ubuntu-latest
+  steps:
+   - name: Display Message
+     run: echo "Application build completed"   
+ test:
+  runs-on: ubuntu-latest
+  needs: build
+  steps:
+   - name: Display Message
+     run: echo "Application tests completed"  
+ security-scan:
+  runs-on: ubuntu-latest
+  needs: build
+  steps:
+   - name: Display Message
+     run: echo "Application Securit scan completed"  
+ deploy:
+  runs-on: ubuntu-latest
+  needs: [test,security-scan]
+  steps:
+   - name: Display Message
+     run: echo "Application deployed completed"  
+
+    
