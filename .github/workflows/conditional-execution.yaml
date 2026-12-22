@@ -1,0 +1,18 @@
+name: Conditional Execution
+on:
+  workflow_dispatch:
+jobs:
+  conditional-status-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build Application 
+        run:  echo "Build Successful"
+      - name: Test Application
+        if: success()
+        run: echo "Tests successful because build succeeded"
+      - name: Failure Notification
+        if: failure() 
+        run: echo "Failure detected. Please verify logs"
+      - name: Final cleanup   
+        if: always()
+        run: echo "Final cleanup completed successfully" 
