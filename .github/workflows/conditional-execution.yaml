@@ -6,7 +6,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Build Application 
-        run:  echo "Build Successful"
+        run: | 
+          echo "Build Failed"
+          exit 1
       - name: Test Application
         if: success()
         run: echo "Tests successful because build succeeded"
