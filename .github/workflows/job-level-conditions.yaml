@@ -1,4 +1,4 @@
-name:Job Level Conditional Execution
+name: Job Level Conditional Execution
 on:
   workflow_dispatch:
 
@@ -6,8 +6,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Display Build Message
-        run:  echo "Application build successful"
+     - name: Display Build Message
+       run:  echo "Application build successful"
 
   test:
     runs-on: ubuntu-latest
