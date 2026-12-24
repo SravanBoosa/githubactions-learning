@@ -6,4 +6,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Display Repository Information
-        run: echo "Repository name: ${{ github.repository }}"  
+        run: |
+          echo "Repository name: ${{ github.repository }}"  
