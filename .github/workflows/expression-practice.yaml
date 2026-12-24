@@ -1,0 +1,9 @@
+name: expression-practice
+on:
+  workflow_dispatch:
+jobs: 
+  repository-info:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Display Repository Information
+        run: echo "Repository name: ${{ github.repository }}"  
