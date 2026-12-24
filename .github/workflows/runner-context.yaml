@@ -1,0 +1,11 @@
+name: runner-context
+on:
+  workflow_dispatch:
+jobs: 
+  runner-info:
+    runs-on: ubuntu-latest
+    steps:
+     - name: Display Runner Information
+       run: |
+         echo "Operating System: ${{ runner.os }}"
+         echo "Architecture: ${{ runner.arch }}"
