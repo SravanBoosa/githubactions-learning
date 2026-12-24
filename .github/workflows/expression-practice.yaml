@@ -2,7 +2,7 @@ name: expression-practice
 on:
   workflow_dispatch:
 jobs: 
-  repository-info:
+  repository-information:
     runs-on: ubuntu-latest
     steps:
       - name: Display Repository Information
