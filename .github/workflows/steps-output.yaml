@@ -1,0 +1,19 @@
+name: steps-output
+on:
+  push:
+    branches:
+      - main
+jobs:
+  application-version:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate Application Version
+        id: app-version
+        run: | 
+          echo "version=2.0.0" >> "$GITHUB_OUTPUT"
+      - name: Display Application Version
+        run: |
+          echo "Application Version: ${{ steps.app-version.outputs.version }}"
+
+
+       
