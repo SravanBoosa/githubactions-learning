@@ -1,0 +1,18 @@
+name: access step-outcome
+on:
+  push:
+    branches:
+     - main
+jobs:
+  application-validation:
+    runs-on: ubuntu-latest
+    steps:
+     - name: Run Application Tests
+       id: app-test 
+       run: echo "Application tests completed successfully"
+     - name: Display Test Outcome  
+       run: |
+         echo "Test Outcome: ${{ steps.app-test.outcome }}"
+
+         
+
