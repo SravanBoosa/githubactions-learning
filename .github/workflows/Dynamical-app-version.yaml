@@ -1,0 +1,16 @@
+name: steps-output
+on:
+  push:
+    branches:
+      - main
+jobs:
+  Dynamic-application-version:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate Build Info
+        id: build-info
+        run: |
+          echo "build_number=BUILD-2026-001" >> "$GITHUB_OUTPUT"
+      - name: Display Build Number
+        run: |
+          echo "Application Build Number: ${{ steps.build-info.outputs.build_number }}"
