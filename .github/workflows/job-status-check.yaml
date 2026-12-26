@@ -1,0 +1,20 @@
+name: job-status-check
+on:
+  push:
+    branches:
+      - main
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+     - name: Display Build Status
+       run: echo "Build Status: ${{ job.status }}"
+     - name: Build Completion
+       run: echo "Build completed successfully"    
+  test:
+    runs-on: ubuntu-latest
+    steps:
+     - name: Display Test Status           
+       run: echo "Test Status: ${{ job.status }}" 
+     - name: Test Completion
+       run: echo "Test completed successfully"    
