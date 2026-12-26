@@ -1,0 +1,20 @@
+name: steps-outcome-conclusion
+on:
+  push:
+    branches:
+     - main
+jobs:
+  application-testing:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run Application Tests
+        id: app-test
+        continue-on-error: true
+        run: |
+          echo "Application tests failed"
+          exit 1     
+      - name: Display Test Results
+        run: |
+          echo "Outcome: ${{ steps.app-test.outcome }}"
+          echo "Conclusion: ${{ steps.app-test.conclusion }}"
+
