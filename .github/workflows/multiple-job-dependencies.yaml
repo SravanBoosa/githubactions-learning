@@ -1,0 +1,34 @@
+name: multiple-job-dependencies
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build application
+        run: echo "Build completed"
+
+  unit-test:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Run unit tests
+        run: echo "Unit tests passed"
+
+  security-scan:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Run security scan
+        run: echo "Security scan passed"
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: [unit-test, security-scan]
+    steps:
+      - name: Deploy application
+        run: echo "Application deployed successfully"
