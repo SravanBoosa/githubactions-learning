@@ -1,0 +1,33 @@
+name: notification-after-job-failure
+on:
+  push:
+    branches:
+      - main
+jobs:
+  build:
+   runs-on: ubuntu-latest
+   steps:
+    - name: Display Build Status
+      run: echo "Build Succesfull"  
+  unit-test:
+    runs-on: ubuntu-latest
+    needs: build  
+    steps:
+     - name:  Run Unit test
+       run: echo "Unit test Succesfull"
+  security-scan:
+    runs-on: ubuntu-latest   
+    needs: build  
+    steps:
+      - name: Run Security Scan
+        run: echo "Security Scan Succesfull"
+  notify:
+    runs-on: ubuntu-latest
+    needs: [unit-test,security-scan] 
+    if: always()
+    steps:
+      - name: Report results
+        run: |
+          echo "Unit-test: ${{ needs.unit-test.result }}"
+          echo "Security Scan: ${{ needs.security-scan.result}}"  
+     
