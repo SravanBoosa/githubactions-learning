@@ -1,0 +1,19 @@
+name: contains-branch-practice
+on: 
+  push:
+    branches:
+     - main
+     - develop
+     - feature-login
+jobs:
+  branch-check:
+    runs-on: ubuntu-latest
+    steps:
+     - name: Check feature branch
+       if: ${{ contains(github.ref_name, 'feature') }}  
+       run: echo "This is a feature branch"
+     - name: Check non feature branch
+       if: ${{ !contains(github.ref_name, 'feature') }}
+       run: echo "This is not a feature branch"
+
+
